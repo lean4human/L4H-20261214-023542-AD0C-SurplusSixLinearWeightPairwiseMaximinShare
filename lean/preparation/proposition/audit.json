@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At indices zero, one and two the instances have three, four and five agents and nine, ten and eleven goods.",
+      "clause": "family-and-size",
+      "conclusion": "The cardinalities are exactly k plus three and k plus nine. The proof supplies the explicit indexed weight function.",
+      "definitions": "The disjoint sums enlarge the three base players and nine base goods by k fresh indices apiece.",
+      "dependencies": "The cardinality of a sum of finite types is the sum of the two cardinalities.",
+      "hypotheses": "The source begins at three agents and asks for exactly six more goods than agents.",
+      "nonvacuity": "The base summands make both types inhabited even at index zero.",
+      "quantifiers": "One dependent weight family is chosen for every natural-number index k. The source size n is k plus three.",
+      "scope_and_credit": "Wu, Hou and Dong ask for this family in the final branch of their fourth open question on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual linear bound for a fixed family extends to every requested size by enlarging the constant over the finite initial segment.",
+      "clause": "positive-linear-weights",
+      "conclusion": "Bounding every entry by that constant times the number of goods bounds the maximum entry.",
+      "definitions": "Natural-number entries with strict positivity are precisely positive integer weights.",
+      "dependencies": "The fixed proof supplies the constant two hundred twenty-six, with a uniform entrywise proof.",
+      "hypotheses": "The same constant must bound weights at all sizes. The number of goods is k plus nine.",
+      "nonvacuity": "Each row has at least nine positive entries, so there is a maximum individual weight at every size.",
+      "quantifiers": "The positive bound is chosen before the family and the universal size index. The entrywise condition covers all players and goods.",
+      "scope_and_credit": "Theorem Five specifies positive integer valuations, and the final branch explicitly asks for the linear bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base instance requires distinct singleton weights in each of its three rows.",
+      "clause": "strict-rankings",
+      "conclusion": "Each row defines a strict total order on all goods, including old and newly indexed goods.",
+      "definitions": "The ranking compares singleton weights. Injectivity excludes ties between distinct goods.",
+      "dependencies": "Trichotomy of the weight order makes the pairwise inequality condition equivalent to the absence of ties.",
+      "hypotheses": "Weights lie in the totally ordered natural numbers for every agent.",
+      "nonvacuity": "At least nine goods exist, so injectivity imposes nonempty comparison requirements on each row.",
+      "quantifiers": "For every size and each player, the weight function is injective on the full good type.",
+      "scope_and_credit": "Strict rankings are in the opening of the fourth question and the setting of Theorem Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise excludes comparison of a player with itself. Each strict inequality ensures distinct witness goods.",
+      "clause": "different-rankings",
+      "conclusion": "Each distinct pair of players has distinct strict total orders, and distinct strict total orders admit a reversal.",
+      "definitions": "The same pair of goods is compared in opposite directions by the two players.",
+      "dependencies": "The reversal uses the strict total order in both rows. Magnitudes alone do not distinguish rankings.",
+      "hypotheses": "The rows are strict by the injectivity conjunct, so any disagreement must be a reversal.",
+      "nonvacuity": "There are at least three players and nine goods, so this condition compares actual distinct rows.",
+      "quantifiers": "For every pair of distinct players there exist two goods with opposite comparisons.",
+      "scope_and_credit": "The shared opening of the fourth question carries pairwise ordinal diversity into the final branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The required ranks for the first three sizes are respectively three, four and five.",
+      "clause": "real-row-rank",
+      "conclusion": "Matrix rank equals k plus three, the exact player cardinality, which gives full real row rank.",
+      "definitions": "The matrix has one row per player and one column per good, and each entry is cast to the reals.",
+      "dependencies": "For a finite matrix over a field, its rank equals the dimension of the row space. The fixed theorem certifies this rank.",
+      "hypotheses": "At every index there are six more columns than rows, so full row rank is dimensionally possible.",
+      "nonvacuity": "The rank is positive and is computed from the actual valuation matrix at every size.",
+      "quantifiers": "Every family member must satisfy the rank equality at its own size.",
+      "scope_and_credit": "Full real row rank is the structural requirement from the fourth question and Theorem Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A player's bundle may be empty, in which case additivity gives value zero.",
+      "clause": "complete-allocation-and-additive-value",
+      "conclusion": "The fibres are disjoint and cover the goods. Every labelled partition determines exactly its owner map.",
+      "definitions": "The owner fibre is a bundle and its value is the sum of the observing player's weights.",
+      "dependencies": "Finite set filtering implements labelled fibres and finite summation implements integer additive value.",
+      "hypotheses": "The owner function is total on the full finite goods type and maps into the full finite players type.",
+      "nonvacuity": "A constant assignment witnesses that the complete allocation set is inhabited at every size.",
+      "quantifiers": "Every total assignment of goods to players is considered at each index, including assignments with empty fibres.",
+      "scope_and_credit": "The preliminaries on PDF pages two and three give the allocation and additive valuation definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant cuts permit empty sides. An empty pool gives a zero benchmark as in the paper.",
+      "clause": "two-way-benchmark",
+      "conclusion": "The finite supremum of the lesser side values equals the two-way maximin benchmark.",
+      "definitions": "The two filtered sides are a subset of the bundle union and its relative complement, evaluated by the same observer.",
+      "dependencies": "The finite nonempty collection of natural-number minima has a maximum given by the supremum.",
+      "hypotheses": "Only the two bundles enter side values, so choices outside their union have no effect.",
+      "nonvacuity": "The cut type is inhabited, and every subset of the pool extends to a Boolean cut of the goods.",
+      "quantifiers": "The benchmark ranges over all Boolean cuts for each ordered comparison, including each split of the pooled bundle.",
+      "scope_and_credit": "The two-way share is defined in the preliminaries immediately before Definition One on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero benchmark avoids division by zero. A diagonal pair witnesses that the full pair type is inhabited.",
+      "clause": "ordered-pair-score",
+      "conclusion": "Adding neutral ones gives exactly the minimum over active comparisons with value one when there are none.",
+      "definitions": "The numerator is the observer's value for her own bundle, and the positive-benchmark ratio is capped at one.",
+      "dependencies": "The rational quotient and its comparisons agree with the real interpretation for these integer values and positive denominators.",
+      "hypotheses": "Diagonal and zero-benchmark comparisons contribute the neutral top score of one.",
+      "nonvacuity": "All active ratios have positive denominators and any nonempty set of active comparisons contributes its minimum.",
+      "quantifiers": "The minimum ranges over ordered pairs and therefore checks both observing directions for all distinct players.",
+      "scope_and_credit": "The score convention immediately after Definition One gives clipping, zero-benchmark omission and the empty-minimum value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal index includes four and five agents. An entirely neutral allocation score would equal one.",
+      "clause": "uniform-score-ceiling",
+      "conclusion": "The inequality is at most seventy-eight over seventy-nine. The universal bound is equivalent to the required bound on the optimum.",
+      "definitions": "The profile optimum is the maximum of the allocation scores over a finite nonempty set.",
+      "dependencies": "The fixed theorem supplies the universal upper bound through its allocation score, which unfolds to the frozen definition.",
+      "hypotheses": "The same family meets the ranking, rank and weight requirements, and this score bound applies to all its members.",
+      "nonvacuity": "Every size admits complete allocations, so the upper bound below one requires a genuine obstruction for each allocation.",
+      "quantifiers": "The family is fixed before the universal size and the universal complete owner assignment.",
+      "scope_and_credit": "The original branch is credited to Wu, Hou and Dong, the later formal solution to Trureturing, and two reused base rows to Paul Gölz.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2b0e967cf0bd4fc6e29c37fd576f2ea1e3fcd8ae4ce530e176341ae8426db68",
+  "repository": "lean4human/L4H-20261214-023542-AD0C-SurplusSixLinearWeightPairwiseMaximinShare",
+  "reviewer_operation": "site-review-bBjsI2NH3EObsR7Cvatfdl9HVrYdEMaf2W1a1bZO_bw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition covers the final branch of the fourth open question. The indexed family has six surplus goods, positive additive weights, a common linear bound, distinct strict rankings and full real row rank simultaneously. The allocation score follows the preliminaries and Definition One, including the neutral treatment of zero benchmarks and the empty active minimum. The bound covers all complete allocations and hence the optimum at each size. The universally indexed family includes four and five agents. The other Section Six questions and the broader padding branch have their own source coordinates.",
+  "source_digest": "351944469c53fc13382009004e7310e5edd005df2b23516ccd983b4093c3eeec",
+  "target_id": "proposition"
+}
