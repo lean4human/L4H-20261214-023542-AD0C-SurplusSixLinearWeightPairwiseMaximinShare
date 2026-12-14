@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8498e56402b067687ef2d7dc31e883673ddf1e76eb03921c8260ce7085a3c67d",
-      "source": {
-        "revision": "182fff611216ef45ff94286e05dd415c244695c5",
-        "path": "README.md",
-        "sha256": "351944469c53fc13382009004e7310e5edd005df2b23516ccd983b4093c3eeec",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 6, fourth open question, final branch. PDF page 7, right column, to page 8, left column, immediately before Generative AI Usage Disclosure.",
-        "prior_credit": "Wu, Hou and Dong pose the question. Their Theorem 5 supplies a full-rank distinct-strict family with a weaker barrier at zero padding. Their Corollary 2 reports separate cloning witnesses. The construction uses the last two rows of Paul Gölz’s nine-good example, as reproduced in Appendix B.1 of Wu, Hou and Dong."
-      },
       "reading": {
         "en": {
           "statement": "Construct an explicit family of positive integer additive valuation profiles, one for every integer $n\\ge 3$ with exactly $n$ agents and $m=n+6$ indivisible goods. In each profile all agents must rank the goods strictly, and every two agents must induce different rankings. The valuation matrix must have row rank $n$ over $\\mathbb{R}$. The largest individual weight must be $O(m)$ with a single constant for the whole family. Every complete allocation of each profile must have a pairwise maximin share (PMMS) score at most $78/79$. The family must include $n=4$ and $n=5$.",
@@ -37,7 +23,45 @@
           "title": "成对极大极小份额的盈余六线性权重族",
           "value": "这项形式化把线性权重上界、两两不同的严格排序、实数行满秩和所要求的得分上界落实在同一个显式族上，覆盖原文要求的每个规模。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Indices zero, one and two cover the base and both expressly requested sizes. Empty bundles, empty cut sides, zero benchmarks and the empty minimum of active comparisons follow the source conventions.",
+        "correspondence": {
+          "conclusion": "Every complete allocation of every family member has score at most seventy-eight over seventy-nine. The maximum over all complete allocations inherits the same bound.",
+          "correspondence": "The size index is the number of agents minus three. Owner functions enumerate allocations, Boolean cuts enumerate pooled subsets, and neutral ones preserve the minimum of active comparisons. The proof supplies the explicit weight function.",
+          "definitions": "The formal objects implement complete labelled allocations, positive additive valuations, two-way maximin benchmarks and capped allocation scores. A Boolean cut encodes a pooled subset and its relative complement.",
+          "hypotheses": "There are six more goods than agents. Entries are positive integers, each row is strict, every distinct pair of rows differs in order, the real matrix has full row rank, and the same positive weight constant applies throughout the family.",
+          "reviewer": "site-review-bBjsI2NH3EObsR7Cvatfdl9HVrYdEMaf2W1a1bZO_bw",
+          "scope": "The independent final branch is at zero padding. Theorem Five, Corollary Two and the historical nine-good example give context. The later Trureturing endpoint proves the required upper bound and also gives a matching allocation.",
+          "source_statement": "The final branch of Section Six, fourth open question, asks for an explicit linear-weight family with six surplus goods and the fixed score ceiling for all sizes starting at three, expressly including four and five. The opening of the fourth question supplies distinct strict rankings and full real row rank."
+        },
+        "dependencies": "Section Six and Theorem Five identify the original branch and its structural context. Definition One and the preliminaries determine the score. The fixed surplus-six theorem supplies the explicit weights, structural guarantees and all-allocations upper bound.",
+        "domains": "The size index and weights are natural numbers. Player and good types are finite sums. Matrix rank is over the reals and allocation scores are rational numbers preserving the comparisons of the paper.",
+        "evidence": {
+          "audit_sha256": "6cdd20060bd64e5c8396cd67e8c5fd914eb99b278d0712b30c5f7b6f5c149a97",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b2b0e967cf0bd4fc6e29c37fd576f2ea1e3fcd8ae4ce530e176341ae8426db68"
+        },
+        "nonvacuity": "There are at least three players and nine goods at each size. Constant owner maps witness existence of allocations. The fixed construction supplies the family and a positive common weight bound, and the score ceiling below one requires an active obstruction.",
+        "preparer": "site-publication-182fff611216ef45ff94286e05dd415c244695c5",
+        "reviewer": "site-review-bBjsI2NH3EObsR7Cvatfdl9HVrYdEMaf2W1a1bZO_bw",
+        "source_sha256": "351944469c53fc13382009004e7310e5edd005df2b23516ccd983b4093c3eeec",
+        "target_digest": "8498e56402b067687ef2d7dc31e883673ddf1e76eb03921c8260ce7085a3c67d"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, fourth open question, final branch. PDF page 7, right column, to page 8, left column, immediately before Generative AI Usage Disclosure.",
+        "path": "README.md",
+        "prior_credit": "Wu, Hou and Dong pose the question. Their Theorem 5 supplies a full-rank distinct-strict family with a weaker barrier at zero padding. Their Corollary 2 reports separate cloning witnesses. The construction uses the last two rows of Paul Gölz’s nine-good example, as reproduced in Appendix B.1 of Wu, Hou and Dong.",
+        "revision": "182fff611216ef45ff94286e05dd415c244695c5",
+        "sha256": "351944469c53fc13382009004e7310e5edd005df2b23516ccd983b4093c3eeec"
+      },
+      "state": "ready",
+      "target_digest": "8498e56402b067687ef2d7dc31e883673ddf1e76eb03921c8260ce7085a3c67d"
     }
   }
 }
