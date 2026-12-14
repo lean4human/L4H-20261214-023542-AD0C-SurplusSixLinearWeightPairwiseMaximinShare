@@ -12,7 +12,7 @@ def wishpool_target_prop : Prop :=
         (∀ i : Player, Function.Injective (weight i)) ∧
         (∀ i j : Player, i ≠ j →
           ∃ g h : Good, weight i g < weight i h ∧ weight j h < weight j g) ∧
-        ((fun i g => (weight i g : ℝ)) : Matrix Player Good ℝ).rank = k + 3 ∧
+        Matrix.rank ((fun i g => (weight i g : ℝ)) : Matrix Player Good ℝ) = k + 3 ∧
         (∀ owner : Good → Player,
           let bundle (i : Player) : Finset Good := Finset.univ.filter fun g => owner g = i
           let value (i : Player) (goods : Finset Good) : ℕ := goods.sum (weight i)
