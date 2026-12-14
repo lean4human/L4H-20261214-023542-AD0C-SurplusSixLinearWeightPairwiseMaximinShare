@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Construct an explicit family of positive integer additive valuation profiles, one for every integer $n\\ge 3$ with exactly $n$ agents and $m=n+6$ indivisible goods.",
+      "id": "family-and-dimensions",
+      "lean_fragment": "  ∃ bound : ℕ, 0 < bound ∧\n    ∃ weights : (k : ℕ) → (Fin 3 ⊕ Fin k) → (Fin 9 ⊕ Fin k) → ℕ,\n      ∀ k : ℕ,\n        let Player := Fin 3 ⊕ Fin k\n        let Good := Fin 9 ⊕ Fin k\n        let weight := weights k\n        (Fintype.card Player = k + 3 ∧ Fintype.card Good = k + 9) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Agent $i$ has value $v_i(S)=\\sum_{g\\in S}w_{ig}$ with $w_{ig}\\in\\mathbb{Z}_{>0}$.",
+      "id": "positive-integer-additivity",
+      "lean_fragment": "          let value (i : Player) (goods : Finset Good) : ℕ := goods.sum (weight i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all agents must rank the goods strictly",
+      "id": "strict-rankings",
+      "lean_fragment": "        (∀ i : Player, Function.Injective (weight i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every two agents must induce different rankings.",
+      "id": "distinct-rankings",
+      "lean_fragment": "        (∀ i j : Player, i ≠ j →\n          ∃ g h : Good, weight i g < weight i h ∧ weight j h < weight j g) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The valuation matrix must have row rank $n$ over $\\mathbb{R}$.",
+      "id": "real-row-rank",
+      "lean_fragment": "        ((fun i g => (weight i g : ℝ)) : Matrix Player Good ℝ).rank = k + 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The largest individual weight must be $O(m)$ with a single constant for the whole family.",
+      "id": "uniform-linear-bound",
+      "lean_fragment": "        (∀ i g, 0 < weight i g ∧ weight i g ≤ bound * (k + 9)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete allocation $A=(A_i)_i$ is a labelled partition of the goods with empty bundles allowed.",
+      "id": "complete-allocation",
+      "lean_fragment": "        (∀ owner : Good → Player,\n          let bundle (i : Player) : Finset Good := Finset.univ.filter fun g => owner g = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordered pair $i\\ne j$, set $S=A_i\\cup A_j$ and $b_{ij}=\\max_{T\\subseteq S}\\min\\{v_i(T),v_i(S\\setminus T)\\}$.",
+      "id": "pair-benchmark",
+      "lean_fragment": "          let sideValue (i j : Player) (cut : Good → Bool) (side : Bool) : ℕ :=\n            value i (((bundle i) ∪ (bundle j)).filter fun g => cut g = side)\n          let benchmark (i j : Player) : ℕ :=\n            (Finset.univ : Finset (Good → Bool)).sup fun cut =>\n              min (sideValue i j cut true) (sideValue i j cut false)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair contributes $1$ if $b_{ij}=0$, and otherwise contributes $\\min\\{1,v_i(A_i)/b_{ij}\\}$. The score of $A$ is the minimum of these contributions.",
+      "id": "ordered-pair-score",
+      "lean_fragment": "          let pairScore (i j : Player) : ℚ :=\n            if i = j ∨ benchmark i j = 0 then 1\n            else min 1 ((value i (bundle i) : ℚ) / benchmark i j)\n          (Finset.univ : Finset (Player × Player)).inf'\n            ⟨(Sum.inl 0, Sum.inl 0), Finset.mem_univ _⟩\n            (fun pair => pairScore pair.1 pair.2) ≤ (78 : ℚ) / 79)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every complete allocation of each profile must have a pairwise maximin share (PMMS) score at most $78/79$.",
+      "id": "score-ceiling",
+      "lean_fragment": "          (Finset.univ : Finset (Player × Player)).inf'\n            ⟨(Sum.inl 0, Sum.inl 0), Finset.mem_univ _⟩\n            (fun pair => pairScore pair.1 pair.2) ≤ (78 : ℚ) / 79)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family must include $n=4$ and $n=5$.",
+      "id": "four-and-five-agents",
+      "lean_fragment": "      ∀ k : ℕ,\n        let Player := Fin 3 ⊕ Fin k\n        let Good := Fin 9 ⊕ Fin k\n        let weight := weights k\n        (Fintype.card Player = k + 3 ∧ Fintype.card Good = k + 9) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+  "reading": {
+    "en": {
+      "contribution": "The formalization records one explicit positive integer additive family for every requested size. Its weights obey a common linear bound, its rankings are strict and pairwise distinct, its matrices have full real row rank, and every allocation has a score no greater than seventy-eight over seventy-nine.",
+      "credit": "Haoyu Wu, Zhe Hou and Jin Song Dong posed the question. Paul Gölz supplied the historical nine-good example. The fixed Trureturing library supplies the prior solution, and the Lean adapter applies it to this registered target.",
+      "motivation": "The paper asks whether six goods beyond the number of agents suffice for a uniform obstruction to pairwise maximin share with pairwise distinct strict rankings, full row rank and weights that grow at most linearly.",
+      "statement": "Construct an explicit family of positive integer additive valuation profiles, one for every integer $n\\ge 3$ with exactly $n$ agents and $m=n+6$ indivisible goods. In each profile all agents must rank the goods strictly, and every two agents must induce different rankings. The valuation matrix must have row rank $n$ over $\\mathbb{R}$. The largest individual weight must be $O(m)$ with a single constant for the whole family. Every complete allocation of each profile must have a pairwise maximin share (PMMS) score at most $78/79$. The family must include $n=4$ and $n=5$.",
+      "title": "A Linear-Weight Surplus-Six Family for Pairwise Maximin Share"
+    },
+    "zh": {
+      "contribution": "本形式化记录了一族覆盖所有要求规模的显式正整数加性估值。全族共用一个线性权重界，参与者的严格排序两两不同，估值矩阵在实数上行满秩，且任意完整分配的得分均不超过七十九分之七十八。",
+      "credit": "Haoyu Wu、Zhe Hou 和 Jin Song Dong 提出该问题。Paul Gölz 给出了早期的九物品实例。固定版本的 Trureturing 库给出既有解答，Lean 适配证明将该定理应用到登记命题。",
+      "motivation": "论文追问，当物品比参与者多六件时，能否在严格排序两两不同、估值矩阵行满秩且权重至多线性增长的条件下，对所有规模给出统一的成对极大极小份额障碍。",
+      "statement": "构造一族显式的正整数可加估值。对每个整数 $n\\ge 3$，给出一个恰有 $n$ 名参与者和 $m=n+6$ 件不可分物品的实例。每名参与者对物品给出严格排序，任意两名参与者的排序均不同。估值矩阵在 $\\mathbb{R}$ 上的行秩为 $n$。最大单项权重为 $O(m)$，且全族共用一个常数。每个实例的任意完整分配的成对极大极小份额（PMMS）得分至多为 $78/79$。所构造的族须包含 $n=4$ 和 $n=5$。",
+      "title": "成对极大极小份额的盈余六线性权重族"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-023542-AD0C-SurplusSixLinearWeightPairwiseMaximinShare",
+  "review_scope": {
+    "boundary_cases": "Zero gives the three-agent base. Indices one and two are expressly requested. The target handles empty bundles, empty cut sides, zero benchmarks and neutral diagonal scores.",
+    "correspondence": {
+      "conclusion": "Every complete allocation for every requested size has score at most 78/79. The archived proof also exhibits an attaining allocation at every size.",
+      "correspondence": "The continuous frozen manuscript excerpts and Lean fragments cover the full registered proposition. The fixed construction supplies an explicit witness for its existential quantifier.",
+      "definitions": "Section 2, physical PDF page 3, Definition 1 and the adjacent benchmark and score definitions. The two-way share maximizes the smaller side value of a bipartition, using the observing agent's positive additive valuation.",
+      "hypotheses": "Positive integer additive weights, strict and pairwise distinct rankings, full real row rank and one linear weight bound are properties the constructed family must satisfy.",
+      "reviewer": "site-review-TdIsStmymxbv6PcVMhxV72U-l2Z44tCN59ZoaKrr6nQ",
+      "scope": "The fourth question's final branch fixes the surplus at exactly six. The first question explicitly lists four agents with eight goods (25F3) and four agents with nine goods (2608) for the strictly positive additive class. Each frozen target asks for positive integer weights and requires a strict violating cut for every complete allocation. For a positive real counterexample at a fixed size, retain one strict cut violation per allocation and approximate by positive rational weights preserving those finitely many strict linear inequalities. Clearing denominators yields positive integer weights with the same violations. The archived surplus-six proof specializes at four agents to ten goods and supplies neither sibling case.",
+      "source_statement": "Section 6, physical PDF page 7 right column through page 8 left column. The fourth question opens with distinct full-rank strict rankings. Its final branch reads “an explicit O(m)-weight surplus-6 family attaining at most 78/79 for all n ≥ 3, including n = 4, 5.”"
+    },
+    "dependencies": "Section 2 and Definition 1 fix the score. The frozen target imports Mathlib. The solution adapter uses surplus_six_family at the pinned Trureturing revision, whose fixed module imports CoreC and CoreD. Proof applicability is based on static inspection of the supplied files.",
+    "domains": "The finite labelled domains have k + 3 agents and k + 9 goods. Weights and benchmarks are natural numbers, rank is over the reals, and scores use exact rational comparisons.",
+    "nonvacuity": "The allocation and cut spaces are inhabited. One explicit function supplies every profile and the adapter witnesses the uniform constant 226.",
+    "preparer": "site-publication-bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+    "reviewer": "site-review-TdIsStmymxbv6PcVMhxV72U-l2Z44tCN59ZoaKrr6nQ",
+    "source_sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9",
+    "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haoyu Wu",
+      "Zhe Hou",
+      "Jin Song Dong"
+    ],
+    "locator": "Section 6, fourth open question, final branch. PDF page 7, right column, to page 8, left column, immediately before Generative AI Usage Disclosure.",
+    "path": "README.md",
+    "prior_credit": "Wu, Hou and Dong pose the question. Their Theorem 5 supplies a full-rank distinct-strict family with a weaker barrier at zero padding. Their Corollary 2 reports separate cloning witnesses. The construction uses the last two rows of Paul Gölz’s nine-good example, as reproduced in Appendix B.1 of Wu, Hou and Dong.",
+    "revision": "bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+    "sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9"
+  },
+  "source_digest": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9",
+  "sources": {
+    "README.md": {
+      "sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ bound : ℕ, 0 < bound ∧\n    ∃ weights : (k : ℕ) → (Fin 3 ⊕ Fin k) → (Fin 9 ⊕ Fin k) → ℕ,\n      ∀ k : ℕ,\n        let Player := Fin 3 ⊕ Fin k\n        let Good := Fin 9 ⊕ Fin k\n        let weight := weights k\n        (Fintype.card Player = k + 3 ∧ Fintype.card Good = k + 9) ∧\n        (∀ i g, 0 < weight i g ∧ weight i g ≤ bound * (k + 9)) ∧\n        (∀ i : Player, Function.Injective (weight i)) ∧\n        (∀ i j : Player, i ≠ j →\n          ∃ g h : Good, weight i g < weight i h ∧ weight j h < weight j g) ∧\n        ((fun i g => (weight i g : ℝ)) : Matrix Player Good ℝ).rank = k + 3 ∧\n        (∀ owner : Good → Player,\n          let bundle (i : Player) : Finset Good := Finset.univ.filter fun g => owner g = i\n          let value (i : Player) (goods : Finset Good) : ℕ := goods.sum (weight i)\n          let sideValue (i j : Player) (cut : Good → Bool) (side : Bool) : ℕ :=\n            value i (((bundle i) ∪ (bundle j)).filter fun g => cut g = side)\n          let benchmark (i j : Player) : ℕ :=\n            (Finset.univ : Finset (Good → Bool)).sup fun cut =>\n              min (sideValue i j cut true) (sideValue i j cut false)\n          let pairScore (i j : Player) : ℚ :=\n            if i = j ∨ benchmark i j = 0 then 1\n            else min 1 ((value i (bundle i) : ℚ) / benchmark i j)\n          (Finset.univ : Finset (Player × Player)).inf'\n            ⟨(Sum.inl 0, Sum.inl 0), Finset.mem_univ _⟩\n            (fun pair => pairScore pair.1 pair.2) ≤ (78 : ℚ) / 79)\n",
+    "state": "preparing",
+    "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7"
+  },
+  "target_id": "proposition"
+}
