@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7",
+      "target_digest": "8498e56402b067687ef2d7dc31e883673ddf1e76eb03921c8260ce7085a3c67d",
       "source": {
-        "revision": "bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+        "revision": "182fff611216ef45ff94286e05dd415c244695c5",
         "path": "README.md",
-        "sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9",
+        "sha256": "351944469c53fc13382009004e7310e5edd005df2b23516ccd983b4093c3eeec",
         "authors": [
           "Haoyu Wu",
           "Zhe Hou",
