@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7",
-      "source": {
-        "revision": "bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
-        "path": "README.md",
-        "sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 6, fourth open question, final branch. PDF page 7, right column, to page 8, left column, immediately before Generative AI Usage Disclosure.",
-        "prior_credit": "Wu, Hou and Dong pose the question. Their Theorem 5 supplies a full-rank distinct-strict family with a weaker barrier at zero padding. Their Corollary 2 reports separate cloning witnesses. The construction uses the last two rows of Paul Gölz’s nine-good example, as reproduced in Appendix B.1 of Wu, Hou and Dong."
-      },
       "reading": {
         "en": {
           "statement": "Construct an explicit family of positive integer additive valuation profiles, one for every integer $n\\ge 3$ with exactly $n$ agents and $m=n+6$ indivisible goods. In each profile all agents must rank the goods strictly, and every two agents must induce different rankings. The valuation matrix must have row rank $n$ over $\\mathbb{R}$. The largest individual weight must be $O(m)$ with a single constant for the whole family. Every complete allocation of each profile must have a pairwise maximin share (PMMS) score at most $78/79$. The family must include $n=4$ and $n=5$.",
@@ -37,7 +23,45 @@
           "title": "成对极大极小份额的盈余六线性权重族",
           "value": "这项形式化把线性权重上界、两两不同的严格排序、实数行满秩和所要求的得分上界落实在同一个显式族上，覆盖原文要求的每个规模。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero gives the three-agent base. Indices one and two are expressly requested. The target handles empty bundles, empty cut sides, zero benchmarks and neutral diagonal scores.",
+        "correspondence": {
+          "conclusion": "Every complete allocation for every requested size has score at most 78/79. The archived proof also exhibits an attaining allocation at every size.",
+          "correspondence": "The continuous frozen manuscript excerpts and Lean fragments cover the full registered proposition. The fixed construction supplies an explicit witness for its existential quantifier.",
+          "definitions": "Section 2, physical PDF page 3, Definition 1 and the adjacent benchmark and score definitions. The two-way share maximizes the smaller side value of a bipartition, using the observing agent's positive additive valuation.",
+          "hypotheses": "Positive integer additive weights, strict and pairwise distinct rankings, full real row rank and one linear weight bound are properties the constructed family must satisfy.",
+          "reviewer": "site-review-TdIsStmymxbv6PcVMhxV72U-l2Z44tCN59ZoaKrr6nQ",
+          "scope": "The fourth question's final branch fixes the surplus at exactly six. The first question explicitly lists four agents with eight goods (25F3) and four agents with nine goods (2608) for the strictly positive additive class. Each frozen target asks for positive integer weights and requires a strict violating cut for every complete allocation. For a positive real counterexample at a fixed size, retain one strict cut violation per allocation and approximate by positive rational weights preserving those finitely many strict linear inequalities. Clearing denominators yields positive integer weights with the same violations. The archived surplus-six proof specializes at four agents to ten goods and supplies neither sibling case.",
+          "source_statement": "Section 6, physical PDF page 7 right column through page 8 left column. The fourth question opens with distinct full-rank strict rankings. Its final branch reads “an explicit O(m)-weight surplus-6 family attaining at most 78/79 for all n ≥ 3, including n = 4, 5.”"
+        },
+        "dependencies": "Section 2 and Definition 1 fix the score. The frozen target imports Mathlib. The solution adapter uses surplus_six_family at the pinned Trureturing revision, whose fixed module imports CoreC and CoreD. Proof applicability is based on static inspection of the supplied files.",
+        "domains": "The finite labelled domains have k + 3 agents and k + 9 goods. Weights and benchmarks are natural numbers, rank is over the reals, and scores use exact rational comparisons.",
+        "evidence": {
+          "audit_sha256": "7f0c8f1c3dce9235b4d3727ab832de26af82673d69b0f42bf96e6322cd556d7b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9eff4622d3050d8062ebc1a649dac637166969abfb1ff0388fc138267fdcf745"
+        },
+        "nonvacuity": "The allocation and cut spaces are inhabited. One explicit function supplies every profile and the adapter witnesses the uniform constant 226.",
+        "preparer": "site-publication-bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+        "reviewer": "site-review-TdIsStmymxbv6PcVMhxV72U-l2Z44tCN59ZoaKrr6nQ",
+        "source_sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9",
+        "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, fourth open question, final branch. PDF page 7, right column, to page 8, left column, immediately before Generative AI Usage Disclosure.",
+        "path": "README.md",
+        "prior_credit": "Wu, Hou and Dong pose the question. Their Theorem 5 supplies a full-rank distinct-strict family with a weaker barrier at zero padding. Their Corollary 2 reports separate cloning witnesses. The construction uses the last two rows of Paul Gölz’s nine-good example, as reproduced in Appendix B.1 of Wu, Hou and Dong.",
+        "revision": "bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+        "sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9"
+      },
+      "state": "ready",
+      "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7"
     }
   }
 }
