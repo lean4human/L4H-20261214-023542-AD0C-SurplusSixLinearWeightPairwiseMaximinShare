@@ -13,7 +13,12 @@ theorem wishpool_solution : wishpool_target_prop := by
   refine ⟨dimensions, ?_, strict, distinct, rank.trans dimensions.1, ?_⟩
   · intro i g
     obtain ⟨positive, bounded⟩ := weights i g
-    exact ⟨positive, by omega⟩
+    change 0 < weight (k := k) i g ∧ weight (k := k) i g ≤ 226 * (k + 9)
+    have sizeBound : k + 3 - 2 ≤ k + 9 :=
+      (Nat.sub_le (k + 3) 2).trans (Nat.add_le_add_left (by decide : 3 ≤ 9) k)
+    have maxBound : maxWeight k ≤ 226 * (k + 9) :=
+      maximum.le.trans (Nat.mul_le_mul_left 226 sizeBound)
+    exact ⟨positive, bounded.trans maxBound⟩
   · intro owner
     change allocationScore owner ≤ (78 : ℚ) / 79
     exact upper owner
