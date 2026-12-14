@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-023542-AD0C-SurplusSixLinearWeightPairwiseMaximinShare",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cb409d7a338fe6856ccfa934c37de6d6e92b8403614b79d44f5565fdda98daf7",
+      "source": {
+        "revision": "bd28d85581c432dc2559cd6faa8efcc26d83a4c9",
+        "path": "README.md",
+        "sha256": "0f0708620e01c4fd60a45fddc0ea49e1067414dcf27a9208b1a66653674e92a9",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, fourth open question, final branch. PDF page 7, right column, to page 8, left column, immediately before Generative AI Usage Disclosure.",
+        "prior_credit": "Wu, Hou and Dong pose the question. Their Theorem 5 supplies a full-rank distinct-strict family with a weaker barrier at zero padding. Their Corollary 2 reports separate cloning witnesses. The construction uses the last two rows of Paul Gölz’s nine-good example, as reproduced in Appendix B.1 of Wu, Hou and Dong."
+      },
+      "reading": {
+        "en": {
+          "statement": "Construct an explicit family of positive integer additive valuation profiles, one for every integer $n\\ge 3$ with exactly $n$ agents and $m=n+6$ indivisible goods. In each profile all agents must rank the goods strictly, and every two agents must induce different rankings. The valuation matrix must have row rank $n$ over $\\mathbb{R}$. The largest individual weight must be $O(m)$ with a single constant for the whole family. Every complete allocation of each profile must have a pairwise maximin share (PMMS) score at most $78/79$. The family must include $n=4$ and $n=5$.",
+          "title": "A Linear-Weight Surplus-Six Family for Pairwise Maximin Share",
+          "value": "Formalizing this branch records a single explicit family that combines the linear weight bound, strictly different rankings, full real row rank, and the required score ceiling at every requested size."
+        },
+        "zh": {
+          "statement": "构造一族显式的正整数可加估值。对每个整数 $n\\ge 3$，给出一个恰有 $n$ 名参与者和 $m=n+6$ 件不可分物品的实例。每名参与者对物品给出严格排序，任意两名参与者的排序均不同。估值矩阵在 $\\mathbb{R}$ 上的行秩为 $n$。最大单项权重为 $O(m)$，且全族共用一个常数。每个实例的任意完整分配的成对极大极小份额（PMMS）得分至多为 $78/79$。所构造的族须包含 $n=4$ 和 $n=5$。",
+          "title": "成对极大极小份额的盈余六线性权重族",
+          "value": "这项形式化把线性权重上界、两两不同的严格排序、实数行满秩和所要求的得分上界落实在同一个显式族上，覆盖原文要求的每个规模。"
+        }
+      }
+    }
+  }
 }
